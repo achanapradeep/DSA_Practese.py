@@ -1,0 +1,85 @@
+# Pascal Triangle 
+# second highest in an array 
+# remove duplicates 
+# find duplicates 
+# rotations in k times 
+
+# Pascal Triangle
+def pascal_triangle(num):
+    i=0 
+    while i<num:
+        j=0 
+        while j<num-i-1:
+            print(" ",end=" ")
+            j+=1
+        inte=1
+        k=0
+        while k<=i:
+            print(inte,end="  ")
+            inte=inte*(i-k)//(k+1)
+            k+=1
+        print()
+        i+=1
+
+num=int(input("Enter a Number :"))
+pascal_triangle(num)
+
+# Remove duplicates 
+
+def duplicates(arr):
+    n=len(arr)
+    dup=[]
+    dic={}
+    i=0
+    while i<n:
+        if arr[i] in dic:
+            dic[arr[i]]+=1
+        else:
+            dic[arr[i]]=1
+            dup.append(arr[i])
+        i+=1
+    print(dup)
+    print(dic)
+arr=[2,1,1,4,5,6,2]
+duplicates(arr)
+
+# find duplicates 
+
+def duplicates(arr):
+    n=len(arr)
+    dup=[]
+    dic={}
+    i=0
+    while i<n:
+        if arr[i] in dic:
+            dic[arr[i]]+=1
+            if dic[arr[i]]==2:
+               dup.append(arr[i])
+        else:
+            dic[arr[i]]=1
+        i+=1
+    print(dup)
+    print(dic)
+arr=[2,1,1,4,5,6,2]
+duplicates(arr)
+
+# Rotation in K times 
+
+def rotation_in_k_times(lis,k):
+    n=len(lis)
+    i=0 
+    while(i<k):
+        last=lis[n-1]
+        j=n-1 
+        while(j>=1):
+            lis[j]=lis[j-1]
+            j-=1 
+        lis[0]=last 
+        i+=1 
+    print(lis)
+lis=[1,2,3,4,5]
+k=int(input("Enter Number of Rotations :"))
+rotation_in_k_times(lis,k)
+
+
+    
